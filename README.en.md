@@ -86,12 +86,6 @@ The app is built with [Capacitor 6](https://capacitorjs.com) and a vanilla HTML/
 
 > The APK is about **3 MB**, signed with the project's release key, and runs on **Android 5.1 (API 22) or newer**. The `.aab` file is intended for Play Store uploads.
 
-### IzzyOnDroid & F-Droid
-
-The **IzzyOnDroid** inclusion request ([issue #1303](https://codeberg.org/IzzyOnDroid/repodata/issues/1303)) was **declined and closed** in January 2027. The team applied the [IzzyOnDroid AI policy](https://izzyondroid.org/docs/general/AppInclusionPolicy/) and labeled the project `llm/substantial` — substantial use of generative AI tools in the app's code. The full decision record is available in [docs/IZZY-ON-DROID-ISSUE.md](docs/IZZY-ON-DROID-ISSUE.md).
-
-VisionMusic is therefore **not available from any F-Droid repository** at this time; the recommended install path is the GitHub APK (with automatic updates via [Obtainium](https://obtainium.imranr.dev/)). The [official F-Droid Inclusion Policy](https://f-droid.org/en/docs/Inclusion_Policy/) does not explicitly mention AI as of this date, but any future submission would be re-evaluated under the rules in force and the effective authorship of the code. The technical build analysis remains documented in [F-DROID-VIABILIDADE.md](F-DROID-VIABILIDADE.md).
-
 ### Installing on a phone
 1. Download the **APK** from the GitHub release.
 2. Open the downloaded file and allow installation from unknown sources if prompted.
@@ -188,7 +182,7 @@ VisionMusic-Celular/
 ├── gerar-apk.sh
 ├── LEIA-ME-ANDROID.md          # User guide (Portuguese)
 ├── SEGURANCA.md                # Security & privacy notes (Portuguese)
-├── F-DROID-VIABILIDADE.md      # F-Droid/IzzyOnDroid feasibility report (Portuguese)
+├── F-DROID-VIABILIDADE.md      # F-Droid packaging feasibility report (Portuguese)
 └── RELATORIO-MOBILE.md         # Mobile adaptation report (Portuguese)
 ```
 
@@ -197,8 +191,7 @@ VisionMusic-Celular/
 - [Install & update guide (APK/Obtainium)](docs/INSTALL.md)
 - [Android user guide](LEIA-ME-ANDROID.md) (Portuguese)
 - [Security & privacy](SEGURANCA.md) (Portuguese)
-- [F-Droid / IzzyOnDroid feasibility report](F-DROID-VIABILIDADE.md) (Portuguese)
-- [IzzyOnDroid request #1303 record — declined under the AI policy](docs/IZZY-ON-DROID-ISSUE.md)
+- [F-Droid packaging feasibility report](F-DROID-VIABILIDADE.md) (Portuguese)
 
 ## Contributing
 

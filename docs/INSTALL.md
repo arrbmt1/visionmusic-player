@@ -5,7 +5,7 @@ Two supported installation paths:
 1. **Direct APK** from GitHub Releases (one-time install);
 2. **Obtainium** (recommended for automatic updates, like an app store).
 
-> VisionMusic is distributed only through the project's official GitHub/GitLab channels. It is **not** on the Play Store, F-Droid or IzzyOnDroid at this time — see the [IzzyOnDroid decision record](IZZY-ON-DROID-ISSUE.md).
+> VisionMusic is distributed through the project's official **GitHub** and **GitLab** channels.
 
 ## 1. Direct APK
 

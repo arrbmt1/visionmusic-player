@@ -5,7 +5,7 @@ Este guia cobre as duas formas recomendadas de instalar o VisionMusic:
 1. **APK direto** pelo GitHub Releases (simples, uma vez);
 2. **Obtainium** (recomendado para receber atualizações automaticamente, como numa loja).
 
-> O VisionMusic é distribuído apenas pelo GitHub e GitLab oficiais do projeto. Não existe versão na Play Store nem no F-Droid/IzzyOnDroid no momento — [entenda por quê](docs/IZZY-ON-DROID-ISSUE.md).
+> O VisionMusic é distribuído pelos canais oficiais do projeto no **GitHub** e no **GitLab**.
 
 ---
 

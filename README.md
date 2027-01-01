@@ -86,12 +86,6 @@ O aplicativo é construído com [Capacitor 6](https://capacitorjs.com) e uma int
 
 > O APK tem cerca de **3 MB**, é assinado com a chave de release do projeto e funciona no Android **5.1 (API 22) ou superior**. O arquivo `.aab` é destinado ao envio à Play Store.
 
-### IzzyOnDroid e F-Droid
-
-O pedido de inclusão no **IzzyOnDroid** ([issue #1303](https://codeberg.org/IzzyOnDroid/repodata/issues/1303)) foi **recusado e fechado** em janeiro de 2027. A equipe aplicou a [política de IA do IzzyOnDroid](https://izzyondroid.org/docs/general/AppInclusionPolicy/) e classificou o projeto como `llm/substantial` — uso substancial de ferramentas de IA generativa no código do aplicativo. O registro completo da decisão está em [docs/IZZY-ON-DROID-ISSUE.md](docs/IZZY-ON-DROID-ISSUE.md).
-
-Por isso, no momento o VisionMusic **não está disponível em repositórios F-Droid**; a forma recomendada de instalação é o APK do GitHub (com atualizações automáticas pelo [Obtainium](https://obtainium.imranr.dev/)). A [política de inclusão da F-Droid oficial](https://f-droid.org/en/docs/Inclusion_Policy/) não menciona IA explicitamente até esta data, mas uma eventual submissão futura será reavaliada à luz das regras vigentes e da autoria efetiva do código. A análise técnica de build permanece registrada em [F-DROID-VIABILIDADE.md](F-DROID-VIABILIDADE.md).
-
 ### Instalação no celular
 1. Baixe o **APK** pela release do GitHub.
 2. Abra o arquivo baixado e permita a instalação de apps de fontes desconhecidas quando solicitado.
@@ -188,7 +182,7 @@ VisionMusic-Celular/
 ├── gerar-apk.sh
 ├── LEIA-ME-ANDROID.md          # Guia do usuário (PT-BR)
 ├── SEGURANCA.md                # Notas de segurança e privacidade
-├── F-DROID-VIABILIDADE.md      # Análise técnica para F-Droid/IzzyOnDroid
+├── F-DROID-VIABILIDADE.md      # Análise técnica de empacotamento F-Droid
 └── RELATORIO-MOBILE.md         # Relatório das adaptações mobile
 ```
 
@@ -197,8 +191,7 @@ VisionMusic-Celular/
 - [Guia de instalação e atualização (APK e Obtainium)](INSTALACAO.md)
 - [Guia do usuário para Android](LEIA-ME-ANDROID.md)
 - [Segurança e privacidade](SEGURANCA.md)
-- [Viabilidade F-Droid / IzzyOnDroid](F-DROID-VIABILIDADE.md)
-- [Registro do pedido IzzyOnDroid #1303 — recusado pela política de IA](docs/IZZY-ON-DROID-ISSUE.md)
+- [Análise técnica de viabilidade de empacotamento F-Droid](F-DROID-VIABILIDADE.md)
 
 ## Contribuindo
 

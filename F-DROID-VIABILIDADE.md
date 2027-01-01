@@ -2,9 +2,6 @@
 
 Relatório técnico e de processo — pesquisado em **31/12/2026** a partir da documentação oficial da F-Droid, do código-fonte do `fdroidserver`/`fdroiddata` (branch `master`) e da wiki do IzzyOnDroid. Não alterou nenhum arquivo do projeto; apenas leu o código e a documentação pública.
 
-> **Atualização em 01/01/2027 — IzzyOnDroid recusado por política de IA.**
-> O pedido de inclusão no IzzyOnDroid ([#1303](https://codeberg.org/IzzyOnDroid/repodata/issues/1303)) foi fechado como `status/declined` + `llm/substantial`: a equipe considerou que o uso de IA generativa no código excede os limites da [App Inclusion AI Policy](https://izzyondroid.org/docs/general/AppInclusionPolicy/) deles (código deve ser isento de IA; documentação pode usar). Isso **não invalida a análise técnica de build** abaixo, mas bloqueia o caminho IzzyOnDroid no estado atual. A F-Droid oficial não menciona IA explicitamente na Inclusion Policy consultada em 01/01/2027; ainda assim, qualquer submissão futura deve considerar a questão de autoria/transparência. O registro da decisão está em [`docs/IZZY-ON-DROID-ISSUE.md`](docs/IZZY-ON-DROID-ISSUE.md).
-
 ---
 
 ## 1. Resumo executivo
