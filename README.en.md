@@ -182,7 +182,6 @@ VisionMusic-Celular/
 ├── gerar-apk.sh
 ├── LEIA-ME-ANDROID.md          # User guide (Portuguese)
 ├── SEGURANCA.md                # Security & privacy notes (Portuguese)
-├── F-DROID-VIABILIDADE.md      # F-Droid packaging feasibility report (Portuguese)
 └── RELATORIO-MOBILE.md         # Mobile adaptation report (Portuguese)
 ```
 
@@ -191,7 +190,6 @@ VisionMusic-Celular/
 - [Install & update guide (APK/Obtainium)](docs/INSTALL.md)
 - [Android user guide](LEIA-ME-ANDROID.md) (Portuguese)
 - [Security & privacy](SEGURANCA.md) (Portuguese)
-- [F-Droid packaging feasibility report](F-DROID-VIABILIDADE.md) (Portuguese)
 
 ## Contributing
 
@@ -205,4 +203,4 @@ Contributions are welcome! Open an [issue](https://github.com/arrbmt1/visionmusi
 
 Released under the [Apache License 2.0](LICENSE).
 
-“VisionMusic” is the project name; the code license does **not** grant trademark rights. A name/trademark check is recommended before an official store publication (other projects use similar names — see the [F-Droid report](F-DROID-VIABILIDADE.md)).
+“VisionMusic” is the project name; the code license does **not** grant trademark rights. A name/trademark check is recommended before an official store publication, as other projects use similar names.

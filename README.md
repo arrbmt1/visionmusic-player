@@ -182,7 +182,6 @@ VisionMusic-Celular/
 ├── gerar-apk.sh
 ├── LEIA-ME-ANDROID.md          # Guia do usuário (PT-BR)
 ├── SEGURANCA.md                # Notas de segurança e privacidade
-├── F-DROID-VIABILIDADE.md      # Análise técnica de empacotamento F-Droid
 └── RELATORIO-MOBILE.md         # Relatório das adaptações mobile
 ```
 
@@ -191,7 +190,6 @@ VisionMusic-Celular/
 - [Guia de instalação e atualização (APK e Obtainium)](INSTALACAO.md)
 - [Guia do usuário para Android](LEIA-ME-ANDROID.md)
 - [Segurança e privacidade](SEGURANCA.md)
-- [Análise técnica de viabilidade de empacotamento F-Droid](F-DROID-VIABILIDADE.md)
 
 ## Contribuindo
 
@@ -205,4 +203,4 @@ Contribuições são bem-vindas! Abra uma [issue](https://github.com/arrbmt1/vis
 
 Distribuído sob a [Licença Apache 2.0](LICENSE).
 
-“VisionMusic” é o nome do projeto; a licença de código **não concede direitos de marca**. Antes de uma publicação oficial em lojas, recomenda-se uma verificação de colisão de nome/marca (há outros projetos com nomes similares — veja a [análise F-Droid](F-DROID-VIABILIDADE.md)).
+“VisionMusic” é o nome do projeto; a licença de código **não concede direitos de marca**. Antes de uma publicação oficial em lojas, recomenda-se uma verificação de colisão de nome/marca, pois existem outros projetos com nomes similares.
