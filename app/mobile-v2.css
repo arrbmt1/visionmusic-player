@@ -1,0 +1,353 @@
+/* ===========================================================================
+   VisionMusic mobile — Rodada 2 (refinamento de letras + leveza)
+   Camada final, carregada DEPOIS de mobile.css.
+   - Tudo de layout pesado fica em @media (max-width:860px).
+   - Modo leve: html[data-lite="1"] (detectado em desempenho.js / toggle).
+   - Movimento reduzido: @media (prefers-reduced-motion: reduce).
+   Nenhuma regra aqui altera o layout desktop (>=861px).
+   =========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   Leveza global do modo "Efeitos leves" (atributo só é ligado no mobile
+   automaticamente, ou por escolha manual do usuário na gaveta).
+   --------------------------------------------------------------------------- */
+html[data-lite="1"] *,
+html[data-lite="1"] *::before,
+html[data-lite="1"] *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html[data-lite="1"] #agora-fundo {
+  filter: none !important;
+}
+html[data-lite="1"] #palco-fundo {
+  filter: brightness(.42) saturate(1.05) !important;
+}
+html[data-lite="1"] #palco-disco {
+  animation: none !important;
+}
+html[data-lite="1"] .modo-relevo:not(.sem-tempo) .cantando span,
+html[data-lite="1"] .modo-palavra:not(.sem-tempo) .cantando span {
+  animation: none !important;
+  text-shadow: none !important;
+}
+html[data-lite="1"] #palco-roda p,
+html[data-lite="1"] .modo-relevo:not(.sem-tempo) #palco-roda p,
+html[data-lite="1"] .modo-orbita:not(.sem-tempo) #palco-roda p {
+  transition: opacity .2s linear !important;
+}
+html[data-lite="1"] {
+  scroll-behavior: auto;
+}
+html[data-lite="1"] * {
+  scroll-behavior: auto !important;
+}
+
+/* Movimento reduzido do sistema: segurança global. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 860px) {
+  /* Blur mais barato no celular (a variável inline do tema é sobrescrita
+     com !important; o visual de vidro permanece, só mais leve). */
+  :root {
+    --blur: 12px !important;
+  }
+
+  /* Saturação do vidro um pouco menor (menos custo de GPU). */
+  header, nav, main, footer, #fila,
+  #agora-cartao, .menu-flutuante, #dialogo-cartao {
+    -webkit-backdrop-filter: blur(var(--blur)) saturate(1.25);
+    backdrop-filter: blur(var(--blur)) saturate(1.25);
+  }
+
+  /* Listas longas: renderiza só o que aparece (economia de layout/pintura). */
+  .linha-faixa {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 58px;
+  }
+  #rankings .linha {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 52px;
+  }
+
+  /* =========================================================================
+     TELA "TOCANDO AGORA" — player de tela cheia no celular
+     (em vez de cartão flutuante com verde sobrando)
+     ========================================================================= */
+  #tela-agora {
+    padding: 0;
+    border-radius: 0;
+    place-items: stretch;
+  }
+  #agora-fundo {
+    inset: 0;
+    filter: blur(16px) brightness(.5) saturate(1.25);
+  }
+  #agora-cartao {
+    width: 100%;
+    max-width: none;
+    max-height: none;
+    height: 100dvh;
+    border-radius: 0;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    align-content: stretch;
+    gap: 10px;
+    overflow: hidden;
+    padding:
+      calc(8px + env(safe-area-inset-top, 0px))
+      clamp(16px, 5vw, 26px)
+      calc(10px + env(safe-area-inset-bottom, 0px));
+    background:
+      linear-gradient(180deg,
+        rgba(7, 26, 19, .42) 0%,
+        rgba(6, 22, 16, .72) 46%,
+        rgba(5, 18, 13, .9) 100%);
+    -webkit-backdrop-filter: blur(10px) saturate(1.2);
+    backdrop-filter: blur(10px) saturate(1.2);
+  }
+  #agora-cartao > * {
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+  .topo {
+    width: 100%;
+    align-items: center;
+  }
+
+  /* Capa: centraliza no espaço que sobra. */
+  #agora-capa {
+    flex: 0 0 auto;
+    margin: auto;
+    width: clamp(158px, 44vw, 248px);
+    height: clamp(158px, 44vw, 248px);
+    border-radius: var(--radius-art);
+  }
+
+  /* Letra: ocupa o meio e rola internamente. */
+  #letra {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+    max-height: none;
+    margin: 0 -4px;
+    padding: 6px 6px 10px;
+    text-align: center;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    mask-image: linear-gradient(180deg,
+      transparent 0, #000 26px, #000 calc(100% - 26px), transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg,
+      transparent 0, #000 26px, #000 calc(100% - 26px), transparent 100%);
+  }
+  #letra::-webkit-scrollbar { display: none; }
+
+  /* Respiro para a primeira/última linha poderem centralizar. */
+  #letra-linhas {
+    padding-block: clamp(96px, 26vh, 190px);
+  }
+  #letra-linhas p {
+    padding: .42em .3em;
+    font-size: clamp(15px, 4.15vw, 18px);
+    line-height: 1.5;
+    letter-spacing: .01em;
+    opacity: .42;
+    transform: scale(.985);
+    transition: opacity .25s ease, transform .25s ease, color .25s ease;
+    cursor: pointer;
+  }
+  #letra-linhas p.cantando {
+    opacity: 1;
+    color: var(--accent);
+    font-weight: 800;
+    transform: scale(1.045);
+    text-shadow: 0 1px 14px rgba(0, 0, 0, .35);
+  }
+  #letra-linhas p.simples {
+    opacity: .92;
+    transform: none;
+    font-weight: 500;
+  }
+  #letra-aviso {
+    margin: 18vh 12px 10px;
+    line-height: 1.5;
+    color: var(--fg-muted);
+  }
+  #letra-online {
+    min-height: 46px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--hover);
+    border: var(--hair) solid var(--line);
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* Título/artista e controles sempre legíveis e sem estourar. */
+  #agora-titulo {
+    font-size: clamp(17px, 4.8vw, 23px);
+    line-height: 1.2;
+  }
+  #agora-artista {
+    font-size: clamp(12.5px, 3.7vw, 15px);
+  }
+  .tempos { font-variant-numeric: tabular-nums; }
+  .comandos {
+    gap: clamp(10px, 4vw, 20px);
+    padding-bottom: 2px;
+  }
+  .comandos button {
+    min-width: 52px;
+    min-height: 52px;
+  }
+  #agora-play {
+    width: 62px;
+    height: 62px;
+  }
+  .volume {
+    padding-bottom: 2px;
+  }
+
+  /* =========================================================================
+     PALCO DA LETRA — conforto de leitura e modos 3D contidos no celular
+     ========================================================================= */
+  #palco {
+    border-radius: 0;
+  }
+  #palco-fundo {
+    filter: blur(14px) brightness(.42) saturate(1.2);
+  }
+  #palco #palco-roda {
+    padding: 0 4vw;
+    overscroll-behavior: contain;
+  }
+  /* Modo Roda (padrão): linhas com respiro e tamanho contido. */
+  #palco-roda p {
+    line-height: 1.34;
+    padding: .18em 0;
+    font-size: clamp(17px, 4.7vw, 24px);
+  }
+  #palco-roda p.cantando {
+    font-size: clamp(20px, 5.6vw, 29px);
+    line-height: 1.28;
+  }
+
+  /* Lista estática (letra sem tempo): leitura contínua confortável. */
+  #palco.sem-tempo #palco-roda {
+    padding: 8px 6px calc(28px + env(safe-area-inset-bottom, 0px));
+    -webkit-overflow-scrolling: touch;
+  }
+  #palco.sem-tempo #palco-roda p {
+    position: static;
+    transform: none;
+    opacity: 1;
+    font-size: clamp(16px, 4.4vw, 19px);
+    line-height: 1.55;
+    padding: .4em .35em;
+    text-align: left;
+  }
+
+  /* Órbita no celular: o arco radial do desktop estoura a tela estreita.
+     Viramos um arco VERTICAL centralizado, com profundidade por distância. */
+  .modo-orbita:not(.sem-tempo) #palco-roda p {
+    left: 50%;
+    right: auto;
+    width: min(88vw, 430px);
+    text-align: center;
+    transform-origin: 50% 50%;
+    transform: translate(-50%, calc(-50% + var(--d, 0) * clamp(40px, 6.2vh, 56px)));
+    font-size: clamp(15px, 4.2vw, 19px);
+    line-height: 1.32;
+    opacity: calc(1 - min(var(--longe, 0), 3) * 0.2);
+  }
+  .modo-orbita:not(.sem-tempo) #palco-roda p.cantando {
+    font-size: clamp(18px, 5vw, 23px);
+    font-weight: 800;
+  }
+  /* O disco da órbita some nessa leitura vertical no celular. */
+  .modo-orbita:not(.sem-tempo) #palco-disco {
+    display: none;
+  }
+
+  /* Relevo 3D: menos profundidade e sombras de texto baratas. */
+  .modo-relevo:not(.sem-tempo) #palco-roda p {
+    font-size: clamp(18px, 5vw, 26px);
+    transform:
+      translateY(calc(-50% + var(--d, 0) * 20vh))
+      translateZ(calc(var(--longe, 0) * -18vh))
+      rotateX(calc(var(--d, 0) * -26deg));
+  }
+  .modo-relevo:not(.sem-tempo) #palco-roda p.cantando {
+    font-size: clamp(24px, 7vw, 38px);
+    line-height: 1.22;
+  }
+  .modo-relevo:not(.sem-tempo) .cantando span {
+    text-shadow:
+      .02em .02em 0 var(--sombra),
+      .05em .06em .16em var(--sombra) !important;
+  }
+
+  /* Palavra a palavra: a palavra ativa precisa CABER na largura estreita. */
+  .modo-palavra:not(.sem-tempo) #palco-roda p {
+    left: 5%;
+    right: 5%;
+    width: auto;
+    text-align: center;
+  }
+  .modo-palavra:not(.sem-tempo) #palco-roda p.cantando {
+    display: block;
+  }
+  .modo-palavra:not(.sem-tempo) .cantando span.aceso:not(:has(+ .aceso)) {
+    display: inline-block;
+    max-width: 90vw;
+    font-size: clamp(27px, 8.6vw, 48px);
+    line-height: 1.14;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    hyphens: auto;
+  }
+
+  /* Barra inferior do Palco com alvos generosos e sem estouro. */
+  .palco-barra {
+    gap: 8px;
+    padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+  .palco-barra button {
+    min-height: 42px;
+    font-size: 12.5px;
+  }
+}
+
+/* ===========================================================================
+   Rodada 2 - ajuste final: barra do Palco compacta e equilibrada no celular.
+   =========================================================================== */
+@media (max-width: 860px) {
+  .palco-barra {
+    gap: 6px;
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+  .palco-barra button {
+    min-height: 40px;
+    padding: 8px 10px;
+    font-size: 11.5px;
+    line-height: 1.15;
+  }
+  #palco-modo { flex: 1 1 128px; min-width: 0; }
+  #palco-trecho { flex: 1 1 116px; min-width: 0; }
+  #palco-play { flex: 0 0 auto; width: 50px; height: 50px; padding: 0; }
+  #palco-antes, #palco-depois {
+    flex: 0 0 42px; width: 42px; min-width: 42px; padding: 0;
+  }
+  #palco-ajuste { flex: 0 0 auto; min-width: 22px; }
+}

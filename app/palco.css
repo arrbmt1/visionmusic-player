@@ -1,0 +1,17 @@
+[hidden]#palco{display:none}
+#palco{grid-template-columns:100%;position:fixed;inset:0;z-index:9;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;background:var(--bg);border-radius:var(--radius-win);color:var(--cartao-fg);text-shadow:var(--text-shadow)}
+#palco-fundo{position:absolute;inset:calc(var(--blur) * -2);background:var(--wallpaper) center/cover;filter:blur(var(--blur)) brightness(.45) saturate(1.5)}
+#palco button{color:inherit}
+.palco-topo,.palco-barra{position:relative;display:flex;align-items:center;justify-content:center;gap:var(--s4);padding:var(--s3)}
+.palco-topo{justify-content:space-between}
+.palco-barra button{padding:var(--s2) var(--s3);border:var(--hair) solid var(--line);border-radius:var(--radius);background:var(--hover)}
+#palco .ligado{color:var(--accent)}
+#palco-roda{position:relative;perspective:100vh;overflow:hidden}
+#palco-roda p{position:absolute;top:50%;left:8%;right:8%;text-align:center;font-weight:800;font-size:min(4vw,5vh);cursor:pointer;opacity:calc(1 - var(--longe,0) * .28);transform:translateY(calc(-50% + var(--d,0) * 14vh)) rotateX(calc(var(--d,0) * -16deg)) scale(calc(1 - var(--longe,0) * .09));transition:transform .45s,opacity .45s}
+#palco-roda p.cantando{font-size:min(5vw,6.5vh)}
+#palco-roda span{transition:color .25s}
+#palco-roda span.aceso{color:var(--accent)}
+.sem-tempo #palco-roda{overflow:auto;user-select:text}
+.sem-tempo #palco-roda p{position:static;transform:none;opacity:1;font-size:var(--title);padding:var(--s1);cursor:text}
+#palco-vazio[hidden]{display:none}
+#palco-vazio{position:absolute;inset:20% 0;display:grid;place-content:center;justify-items:center;gap:var(--s3)}

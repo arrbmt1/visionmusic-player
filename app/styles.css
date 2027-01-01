@@ -1,0 +1,501 @@
+/* ===========================================================================
+   VisionMusic — estilos principais.
+   Arquivo apenas reformatado (multi-linha) e comentado em português:
+   valores, seletores e ordem das regras permanecem IDÊNTICOS aos do app
+   original. Os estilos novos de playlist ficam em playlists.css.
+   =========================================================================== */
+
+/* Reset básico. */
+* {
+  box-sizing:border-box;
+  margin:0;
+}
+
+/* O atributo hidden sempre esconde, mesmo quando há display definido. */
+[hidden] {
+  display:none!important;
+}
+
+/* O corpo não rola; a rolagem fica nas áreas internas (nav/main/#fila). */
+html,body {
+  height:100%;
+  background:transparent;
+  overflow:hidden;
+}
+
+/* Tipografia e cor padrão do app. */
+body {
+  font:var(--text) var(--font);
+  color:var(--fg);
+  user-select:none;
+}
+
+/* Grade principal da janela: lateral, conteúdo e rodapé do player. */
+#janela {
+  height:100%;
+  display:grid;
+  grid-template:auto 1fr var(--bar)/var(--side) 1fr;
+  background:var(--bg);
+  border:var(--hair) solid var(--line);
+  border-radius:var(--radius-win);
+  overflow:hidden;
+}
+
+/* Modo vidro: o fundo da janela usa a cor translúcida do tema. */
+.vidro #janela {
+  background:var(--bg-glass);
+}
+
+/* Barra de título (região de arrasto) com os botões de janela. */
+header {
+  grid-column:1/-1;
+  display:flex;
+  gap:var(--s2);
+  padding:var(--s3);
+  border-bottom:var(--hair) solid var(--line);
+}
+
+header button {
+  width:var(--dot);
+  height:var(--dot);
+  border-radius:50%;
+}
+
+/* Cores dos botões nativos: fechar (vermelho), minimizar (amarelo), maximizar (verde). */
+#fechar {
+  background:var(--close);
+}
+#mini {
+  background:var(--min);
+}
+#maxi {
+  background:var(--max);
+}
+
+/* Botões e selects sem aparência nativa. */
+button,select {
+  font:inherit;
+  color:inherit;
+  background:none;
+  border:0;
+  cursor:pointer;
+}
+
+button:disabled {
+  opacity:.4;
+  cursor:default;
+}
+
+/* Anel de foco visível para navegação por teclado. */
+:focus-visible {
+  outline:var(--s1) solid var(--accent);
+}
+
+input {
+  accent-color:var(--accent);
+}
+
+/* Lateral de navegação (pastas, playlists, estatísticas e tema). */
+nav {
+  background:var(--bg-side);
+  padding:var(--s3) var(--s2);
+  overflow:auto;
+  border-right:var(--hair) solid var(--line);
+}
+
+.vidro nav {
+  background:var(--side-glass);
+  backdrop-filter:blur(var(--blur));
+}
+
+/* Títulos discretos das seções da lateral. */
+nav h2 {
+  font-size:var(--small);
+  color:var(--fg-muted);
+  padding:var(--s3) var(--s2) var(--s1);
+}
+
+/* Botões e rótulos da lateral compartilham o mesmo alinhamento. */
+nav button,nav label {
+  display:flex;
+  gap:var(--s2);
+  align-items:center;
+  width:100%;
+  padding:var(--s1) var(--s2);
+  border-radius:var(--radius);
+  text-align:left;
+}
+
+/* Hover dos itens da lateral e das linhas de faixa. */
+nav button:hover,.faixa:hover {
+  background:var(--hover);
+}
+
+/* Item ativo e destaque da posição/nome da faixa ativa. */
+nav .ativa,.faixa.ativa .pos,.faixa.ativa .nome {
+  color:var(--accent);
+  font-weight:600;
+}
+
+/* Área principal com rolagem própria. */
+main {
+  overflow:auto;
+  padding:var(--s3) var(--s4);
+}
+
+h1 {
+  font-size:var(--title);
+  margin-bottom:var(--s3);
+}
+
+/* Linha de faixa: grade de 6 colunas
+   (posição, título, artista, kbps, BPM, duração). */
+.faixa {
+  display:grid;
+  grid-template-columns:4ch 2fr 1.4fr 8ch 5ch 6ch;
+  gap:var(--s3);
+  align-items:center;
+  width:100%;
+  height:var(--row);
+  text-align:left;
+  border-bottom:var(--hair) solid var(--line);
+}
+
+.faixa span {
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+
+/* Colunas numéricas em fonte mono tabular. */
+.num,.pos {
+  font-family:var(--mono);
+  font-variant-numeric:tabular-nums;
+  color:var(--fg-muted);
+  font-size:var(--small);
+}
+
+/* Estado de biblioteca vazia, centralizado. */
+#vazia {
+  height:100%;
+  display:grid;
+  place-content:center;
+  justify-items:center;
+  gap:var(--s3);
+  color:var(--fg-muted);
+}
+
+#vazia button {
+  color:var(--accent);
+}
+
+/* Rodapé do player: capa/faixa à esquerda, transporte ao centro, volume à direita. */
+footer {
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:1fr 1.4fr 1fr;
+  align-items:center;
+  gap:var(--s4);
+  padding:0 var(--s3);
+  border-top:var(--hair) solid var(--line);
+}
+
+.lado {
+  display:flex;
+  align-items:center;
+  gap:var(--s3);
+  min-width:0;
+}
+
+.direita {
+  justify-content:flex-end;
+}
+
+/* Capa do álbum (ou nota ♪ quando não há capa). */
+#capa {
+  width:var(--cover);
+  height:var(--cover);
+  flex:none;
+  border-radius:var(--radius-art);
+  background:var(--hover) center/cover;
+  display:grid;
+  place-content:center;
+  color:var(--fg-muted);
+}
+
+#agora {
+  min-width:0;
+  overflow:hidden;
+  white-space:nowrap;
+}
+
+.centro {
+  display:grid;
+  justify-items:center;
+  gap:var(--s2);
+}
+
+/* Botões de transporte. */
+.ctrl {
+  display:flex;
+  gap:var(--s4);
+}
+
+/* Linha de tempo: tempo atual, slider e duração. */
+.tempo {
+  display:flex;
+  gap:var(--s2);
+  width:100%;
+  align-items:center;
+}
+
+#scrub {
+  flex:1;
+}
+
+#volume {
+  width:var(--volume);
+}
+
+/* Painel flutuante da fila "Próximas". */
+#fila {
+  position:fixed;
+  right:var(--s2);
+  bottom:var(--bar);
+  width:var(--queue);
+  max-height:50%;
+  overflow:auto;
+  background:var(--bg);
+  border:var(--hair) solid var(--line);
+  border-radius:var(--radius);
+  padding:var(--s3);
+}
+
+#fila li {
+  padding:var(--s1) 0;
+}
+
+/* Selects com a mesma linguagem dos campos. */
+select {
+  background:var(--bg);
+  border:var(--hair) solid var(--line);
+  border-radius:var(--radius);
+  padding:var(--s1) var(--s2);
+}
+
+/* Sliders de progresso/volume: trilho fino e polegar circular. */
+input[type=range] {
+  appearance:none;
+  background:transparent;
+  height:var(--dot);
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+  height:var(--s1);
+  border-radius:var(--s1);
+  background:var(--fg-muted);
+}
+
+input[type=range]::-webkit-slider-thumb {
+  appearance:none;
+  width:var(--dot);
+  height:var(--dot);
+  margin-top:calc((var(--s1) - var(--dot)) / 2);
+  border-radius:50%;
+  background:var(--accent);
+}
+
+/* Botões da lateral com texto truncado. */
+#listas button {
+  display:block;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+
+footer .centro {
+  gap:var(--s1);
+}
+
+/* Campo de busca. */
+#busca {
+  width:100%;
+  margin-bottom:var(--s3);
+  padding:var(--s2) var(--s3);
+  font:inherit;
+  color:var(--fg);
+  background:var(--hover);
+  border:var(--hair) solid var(--line);
+  border-radius:var(--radius);
+  user-select:text;
+}
+
+/* Estado ligado de aleatório/repetir. */
+.ctrl .ligado {
+  color:var(--accent);
+  font-weight:600;
+}
+
+/* ===========================================================================
+   Vidro líquido: wallpaper, painéis translúcidos e profundidade.
+   =========================================================================== */
+
+body {
+  text-shadow:var(--text-shadow);
+}
+
+/* A janela ganha respiro e o wallpaper como fundo. */
+#janela {
+  gap:var(--gap);
+  padding:var(--gap);
+  background:var(--wallpaper),var(--bg);
+}
+
+.vidro #janela {
+  background:var(--bg-glass);
+}
+
+/* Painéis principais em vidro com blur, borda de luz e sombra. */
+header,nav,main,footer,#fila {
+  background:var(--glass);
+  border:var(--hair) solid var(--line);
+  border-radius:var(--radius-win);
+  box-shadow:var(--rim);
+  backdrop-filter:blur(var(--blur)) saturate(1.6);
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(1.6);
+}
+
+.vidro nav {
+  background:var(--glass);
+}
+
+/* Leitura sobre o vidro: camada extra para contraste do conteúdo. */
+main,.vidro nav,#fila {
+  background:var(--glass),var(--glass-read);
+}
+
+main {
+  padding-top:0;
+}
+
+h1 {
+  margin-top:var(--s3);
+}
+
+/* Busca sticky no topo do conteúdo ao rolar. */
+#busca {
+  position:sticky;
+  top:0;
+  background:var(--bg);
+  border-radius:var(--radius-win);
+  box-shadow:var(--rim);
+}
+
+/* Botão de play em círculo de vidro. */
+#play {
+  width:calc(var(--dot) * 3);
+  height:calc(var(--dot) * 3);
+  border-radius:50%;
+  background:var(--glass);
+  box-shadow:var(--rim);
+}
+
+.faixa {
+  border-radius:var(--radius);
+}
+
+/* A grade da janela passa a considerar a barra do rodapé. */
+#janela {
+  grid-template:1fr var(--bar)/var(--side) 1fr;
+}
+
+/* Cabeçalho da nav (botões de janela) sem cartão próprio. */
+nav header {
+  background:none;
+  border:0;
+  box-shadow:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  padding:var(--s1) var(--s2) var(--s3);
+}
+
+nav header button {
+  display:block;
+  flex:none;
+  width:var(--dot);
+  height:var(--dot);
+  padding:0;
+  border-radius:50%;
+}
+
+/* Camada de login cobrindo toda a janela. */
+#login {
+  position:fixed;
+  inset:0;
+  z-index:10;
+  display:grid;
+  place-content:center;
+  background:var(--wallpaper),var(--bg);
+  border-radius:var(--radius-win);
+}
+
+/* Cartão de login no mesmo estilo de vidro dos painéis. */
+#form-login {
+  display:grid;
+  gap:var(--s3);
+  width:var(--queue);
+  padding:var(--s4);
+  text-align:center;
+  background:var(--glass),var(--glass-read);
+  border:var(--hair) solid var(--line);
+  border-radius:var(--radius-win);
+  box-shadow:var(--rim);
+}
+
+#form-login input,#entrar {
+  font:inherit;
+  padding:var(--s2) var(--s3);
+  border:var(--hair) solid var(--line);
+  border-radius:var(--radius);
+  background:var(--hover);
+  color:var(--fg);
+  user-select:text;
+}
+
+#entrar {
+  color:var(--accent);
+  font-weight:600;
+}
+
+/* Tela de estatísticas: esconde as views de biblioteca. */
+main.em-stats>#vazia,main.em-stats>#conteudo {
+  display:none;
+}
+
+#resumo {
+  font-size:var(--title);
+  margin:var(--s3) 0;
+}
+
+#rankings h2 {
+  font-size:var(--text);
+  color:var(--fg-muted);
+  margin:var(--s4) 0 var(--s2);
+}
+
+/* Linhas de ranking (mesma grade das listas de dados). */
+.linha {
+  display:grid;
+  grid-template-columns:3ch 1fr 6ch 12ch;
+  gap:var(--s3);
+  align-items:center;
+  height:var(--row);
+  border-bottom:var(--hair) solid var(--line);
+  border-radius:var(--radius);
+}
+
+.linha span {
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}

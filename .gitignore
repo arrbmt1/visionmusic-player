@@ -1,0 +1,54 @@
+# ---- Dependencias ----
+node_modules/
+**/node_modules/
+
+# ---- Logs ----
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# ---- Builds web ----
+dist/
+
+# ---- Android / Gradle / Capacitor ----
+android/.gradle/
+android/build/
+android/app/build/
+android/captures/
+android/.cxx/
+android/app/.cxx/
+android/local.properties
+local.properties
+# Assets copiados pelo `npx cap sync` (gerados a partir de ../../app)
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+android/capacitor-cordova-android-plugins/
+
+# ---- Chaves e segredos (JAMAIS publicar) ----
+android/keystore.properties
+release/
+*.jks
+*.keystore
+*.pem
+*.key
+keystore.properties
+
+# ---- Artefatos de build ----
+*.apk
+*.aab
+*.ap_
+*.dex
+VisionMusic-Celular-debug.apk
+
+# ---- IDE / SO / processo ----
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.iml
+.superpowers/
+
+# ---- Backups locais ----
+*.tar.gz
+BACKUP-*/

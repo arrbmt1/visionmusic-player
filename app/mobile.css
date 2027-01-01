@@ -1,0 +1,716 @@
+/* ===========================================================================
+   VisionMusic — mobile.css
+   Responsividade para telas de CELULAR (WebView do APK Capacitor e
+   navegador mobile). NÃO é redesign: mesmas variáveis, vidro, raios,
+   cores e fontes; apenas espaçamentos/grid/tamanhos para toque.
+
+   Tudo de layout mobile fica dentro de @media (max-width:860px). Fora
+   dele, o app desktop permanece exatamente como era — a única regra
+   "fora" é o estado inicial do botão hambúrguer, que no desktop não
+   existe visualmente.
+   =========================================================================== */
+
+/* O botão da gaveta só aparece no media mobile abaixo. */
+#menu-mobile {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  /* Tokens ajustados: capa do footer menor e --bar maior, porque o
+     footer quebra em três fileiras no celular. O --bar ancora o #fila
+     e o .toast acima do player (no desktop ele tem 76px).
+     IMPORTANTE: o tema (api.tema → tema.js) reaplica o --bar do Rust
+     (76px) como estilo INLINE no <html>, que vence qualquer regra de
+     folha normal; por isso o !important aqui (só dentro do media mobile). */
+  :root {
+    --cover: 42px;
+    --bar: calc(150px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    overflow-x: hidden;
+    /* O #janela é arredondado; esta cor evita cantos claros do WebView. */
+    background: var(--bg);
+  }
+
+  /* Grade principal em uma coluna: topo (gaveta fora do fluxo),
+     conteúdo flexível e player fixo no fluxo (não cobre o conteúdo). */
+  #janela {
+    height: 100vh;
+    height: 100dvh;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "topo"
+      "conteudo"
+      "player";
+    gap: 6px;
+    padding: 6px;
+  }
+
+  /* Os dots de janela do desktop (fechar/min/max) somem no celular. */
+  nav header {
+    display: none;
+  }
+
+  /* -------------------------------------------------------------------------
+     Gaveta de navegação
+     ------------------------------------------------------------------------- */
+  nav {
+    grid-area: topo;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(84vw, 320px);
+    z-index: 70;
+    transform: translateX(-106%);
+    transition: transform 0.22s ease;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding:
+      calc(14px + env(safe-area-inset-top, 0px))
+      10px
+      calc(16px + env(safe-area-inset-bottom, 0px));
+    border-radius: 0 var(--radius-win) var(--radius-win) 0;
+    border-right: var(--hair) solid var(--line);
+    box-shadow: var(--rim);
+  }
+
+  nav.aberta {
+    transform: none;
+  }
+
+  #gaveta-fundo {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(0, 0, 0, 0.45);
+  }
+
+  /* Botão hambúrguer flutuante. */
+  #menu-mobile {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    top: max(10px, env(safe-area-inset-top, 0px));
+    left: 10px;
+    z-index: 55;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--glass), var(--bg);
+    border: var(--hair) solid var(--line);
+    color: var(--fg);
+    box-shadow: var(--rim);
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  /* Enquanto o login ou uma tela cheia (Agora/Palco) estiver aberta,
+     o hambúrguer não pode flutuar por cima. */
+  body:has(#login:not([hidden])) #menu-mobile,
+  body:has(#tela-agora:not([hidden])) #menu-mobile,
+  body:has(#palco:not([hidden])) #menu-mobile {
+    display: none;
+  }
+
+  body:has(#login:not([hidden])) #gaveta-fundo {
+    display: none !important;
+  }
+
+  body:has(#login:not([hidden])) nav {
+    transform: translateX(-106%) !important;
+  }
+
+  /* Alvos de toque confortáveis na gaveta. */
+  nav button {
+    min-height: 42px;
+  }
+
+  nav label {
+    min-height: 44px;
+  }
+
+  nav select {
+    flex: 1;
+    min-width: 0;
+    min-height: 40px;
+  }
+
+  #accent {
+    flex: none;
+    width: 48px;
+    height: 36px;
+    padding: 0;
+  }
+
+  /* -------------------------------------------------------------------------
+     Conteúdo principal
+     ------------------------------------------------------------------------- */
+  main {
+    grid-area: conteudo;
+    min-width: 0;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 56px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  main h1,
+  #titulo {
+    font-size: clamp(18px, 5vw, 24px);
+    line-height: 1.25;
+    margin-top: 0;
+    margin-bottom: 10px;
+    padding-right: 8px;
+  }
+
+  /* A busca gruda abaixo do hambúrguer, não sob ele. */
+  #busca {
+    top: 54px;
+    z-index: 5;
+    min-height: 42px;
+    padding: 10px 14px;
+  }
+
+  #vazia button {
+    min-height: 44px;
+    padding: 10px 18px;
+  }
+
+  .acoes-playlist {
+    gap: 8px;
+  }
+
+  .acoes-playlist button {
+    min-height: 40px;
+    padding: 8px 14px;
+  }
+
+  #periodo {
+    min-height: 40px;
+  }
+
+  /* -------------------------------------------------------------------------
+     Linhas de faixa: grade compacta de duas linhas
+     (posição | nome/artista | duração), escondendo kbps e BPM.
+     ------------------------------------------------------------------------- */
+  .linha-faixa {
+    min-height: 48px;
+  }
+
+  .faixa {
+    grid-template-columns: 3ch minmax(0, 1fr) auto;
+    grid-template-areas:
+      "pos nome dur"
+      "pos artista dur";
+    column-gap: 8px;
+    row-gap: 2px;
+    height: auto;
+    min-height: 48px;
+    padding: 6px 8px;
+  }
+
+  .faixa .pos {
+    grid-area: pos;
+    align-self: center;
+  }
+
+  .faixa .nome {
+    grid-area: nome;
+  }
+
+  .faixa > span:nth-child(3) {
+    grid-area: artista;
+  }
+
+  .faixa .num:nth-child(4),
+  .faixa .num:nth-child(5) {
+    display: none;
+  }
+
+  .faixa .dur {
+    grid-area: dur;
+    align-self: center;
+  }
+
+  /* No touch não existe hover: a duração fica visível (com espaço para o
+     botão de ação) e a ação ＋/✕ aparece sempre, semi-transparente.
+     Seletor com 3 classes para vencer a regra de hover do playlists.css. */
+  .linha-faixa .faixa .dur {
+    opacity: 1;
+    padding-right: 30px;
+  }
+
+  .linha-faixa .acao-faixa {
+    opacity: 0.85;
+    visibility: visible;
+    pointer-events: auto;
+    width: 30px;
+    height: 30px;
+    right: 6px;
+  }
+
+  /* -------------------------------------------------------------------------
+     Player / footer: quebra em fileiras sem estourar 390px.
+     Fileira 1: capa + nome + volume + Letra + Fila
+     Fileira 2: controles de transporte (grade de 5 colunas)
+     Fileira 3: tempos + scrub em largura total
+     ------------------------------------------------------------------------- */
+  footer {
+    grid-area: player;
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) minmax(72px, 96px) auto auto;
+    grid-template-areas:
+      "capa info volume letra fila"
+      "controles controles controles controles controles"
+      "tempo tempo tempo tempo tempo";
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 6px;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Os wrappers .lado/.centro somem como caixa e seus filhos passam a
+     participar da grade do footer (mesmos elementos, mesma ordem). */
+  footer > .lado,
+  footer > .centro {
+    display: contents;
+  }
+
+  #capa {
+    grid-area: capa;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+  }
+
+  #agora {
+    grid-area: info;
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  #volume {
+    grid-area: volume;
+    width: 100%;
+    min-width: 0;
+  }
+
+  #letra-barra {
+    grid-area: letra;
+  }
+
+  #verfila {
+    grid-area: fila;
+  }
+
+  #letra-barra,
+  #verfila {
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: var(--hover);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  /* Transporte em grade: os botões de texto (Aleatório/Repetir) ocupam
+     colunas flexíveis e podem quebrar o texto sem estourar a tela. */
+  .ctrl {
+    grid-area: controles;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px 52px 44px minmax(0, 1fr);
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+  }
+
+  .ctrl button {
+    min-width: 0;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  #alea,
+  #rep {
+    font-size: 10.5px;
+    line-height: 1.15;
+    white-space: normal;
+    text-align: center;
+    background: var(--hover);
+  }
+
+  #ant,
+  #prox {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-self: center;
+    font-size: 16px;
+    background: var(--hover);
+  }
+
+  #play {
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    justify-self: center;
+    font-size: 18px;
+  }
+
+  .tempo {
+    grid-area: tempo;
+    gap: 8px;
+  }
+
+  #scrub {
+    min-width: 0;
+    height: 20px;
+  }
+
+  /* Polegar um pouco maior para o toque. */
+  #scrub::-webkit-slider-thumb,
+  #agora-scrub::-webkit-slider-thumb {
+    width: 18px;
+    height: 18px;
+    margin-top: calc((var(--s1) - 18px) / 2);
+  }
+
+  /* Telas estreitas (a maioria dos Android em dp): o volume do footer
+     sai (o celular tem volume físico; o volume da tela Agora permanece). */
+  @media (max-width: 420px) {
+    #volume {
+      display: none;
+    }
+
+    footer {
+      grid-template-columns: 42px minmax(0, 1fr) auto auto;
+      grid-template-areas:
+        "capa info letra fila"
+        "controles controles controles controles"
+        "tempo tempo tempo tempo";
+    }
+  }
+
+  /* -------------------------------------------------------------------------
+     Fila "Próximas"
+     ------------------------------------------------------------------------- */
+  #fila {
+    left: 8px;
+    right: 8px;
+    bottom: calc(var(--bar) + 8px);
+    width: auto;
+    max-height: 46vh;
+    padding: 10px 12px;
+  }
+
+  /* -------------------------------------------------------------------------
+     Tela "Tocando agora"
+     ------------------------------------------------------------------------- */
+  #agora-cartao {
+    width: min(94vw, 460px);
+    max-height: 94dvh;
+    overflow: auto;
+    padding: clamp(16px, 4vw, 28px);
+    gap: 12px;
+  }
+
+  #agora-capa {
+    width: clamp(170px, 52vw, 300px);
+    height: clamp(170px, 52vw, 300px);
+    margin: 0 auto;
+    flex: none;
+  }
+
+  #letra {
+    height: min(38vh, 320px);
+  }
+
+  #agora-titulo {
+    font-size: clamp(16px, 4.6vw, 22px);
+  }
+
+  #agora-artista {
+    font-size: clamp(12px, 3.6vw, 15px);
+  }
+
+  .comandos {
+    gap: 12px;
+  }
+
+  .comandos button {
+    min-width: 56px;
+    min-height: 56px;
+    display: inline-grid;
+    place-items: center;
+    padding: 0 14px;
+    border-radius: 50%;
+    background: var(--glass);
+    box-shadow: var(--rim);
+    font-size: 20px;
+  }
+
+  #agora-play {
+    width: 64px;
+    height: 64px;
+    padding: 0;
+    font-size: 24px;
+  }
+
+  .tempos {
+    width: 100%;
+  }
+
+  .volume {
+    width: 100%;
+  }
+
+  .volume input {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+  }
+
+  /* -------------------------------------------------------------------------
+     Palco da letra
+     ------------------------------------------------------------------------- */
+  #palco {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  .palco-topo {
+    gap: 10px;
+    padding:
+      calc(10px + env(safe-area-inset-top, 0px))
+      12px
+      8px;
+  }
+
+  #palco-nome {
+    flex: 1;
+    min-width: 0;
+    font-size: clamp(13px, 3.8vw, 17px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #palco-fechar {
+    flex: none;
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  /* O disco e a roda têm tamanho de referência limitado (regra do plano). */
+  #palco-disco,
+  #palco-roda {
+    width: min(70vmin, 340px);
+    height: min(70vmin, 340px);
+  }
+
+  /* RESSALVA: no código atual o #palco-roda NÃO é um disco e sim a
+     viewport/grade das letras (os versos são absolutos dentro dele e os
+     4 modos — roda/órbita/palavra/relevo — dependem da área cheia do
+     palco). Uma caixa quadrada com overflow:hidden estreitaria as linhas
+     no modo padrão e cortaria os versos na órbita. Por isso, no mobile
+     a roda ocupa a área flexível inteira; o limite quadrado acima vale
+     para o #palco-disco (disco da órbita). O seletor mais específico
+     abaixo preserva os 4 modos. */
+  #palco #palco-roda {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    justify-self: stretch;
+    align-self: stretch;
+  }
+
+  /* Órbita: apenas recentraliza o disco (as regras de tamanho/posição do
+     modos.css têm especificidade maior e continuam valendo). */
+  .modo-orbita:not(.sem-tempo) #palco-disco {
+    left: 50%;
+    margin-left: -15vh;
+  }
+
+  .palco-barra {
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .palco-barra button {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+  }
+
+  #palco-ajuste {
+    min-width: 44px;
+    text-align: center;
+  }
+
+  /* Sem faixa carregada o span fica vazio; não deixa um buraco na quebra. */
+  #palco-ajuste:empty {
+    display: none;
+  }
+
+  /* -------------------------------------------------------------------------
+     Estatísticas
+     ------------------------------------------------------------------------- */
+  .linha {
+    grid-template-columns: 3ch minmax(0, 1fr) auto;
+    column-gap: 8px;
+  }
+
+  /* Esconde a 4ª coluna (duração longa) no celular. */
+  .linha span:nth-child(4) {
+    display: none;
+  }
+
+  #rankings {
+    width: 100%;
+  }
+
+  #rankings .linha {
+    height: auto;
+    min-height: 44px;
+    padding: 6px 0;
+  }
+
+  /* -------------------------------------------------------------------------
+     Diálogos, menu flutuante, toast e login
+     ------------------------------------------------------------------------- */
+  #dialogo-cartao {
+    width: min(92vw, 420px);
+    padding: 18px;
+  }
+
+  .menu-flutuante {
+    max-width: 86vw;
+    max-height: 60vh;
+  }
+
+  .toast {
+    max-width: 90vw;
+    text-align: center;
+  }
+
+  #form-login {
+    width: min(90vw, 380px);
+    padding: 22px;
+  }
+}
+
+/* ===========================================================================
+   RODADA 2 — COMPLEMENTOS
+   A camada visual completa da Rodada 2 está em mobile-v2.css (carregada DEPOIS
+   deste arquivo). Aqui ficam apenas salvaguardas que aquela camada não cobre:
+   alvos de toque do topo do Agora, feedback touch sem hover "preso",
+   overscroll, ajuste de paisagem baixa e contraste do modo leve.
+   =========================================================================== */
+@media (max-width: 860px) {
+  html {
+    overflow-x: hidden;
+  }
+
+  main,
+  nav {
+    overscroll-behavior: contain;
+  }
+
+  button,
+  .faixa,
+  input,
+  select,
+  label {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    touch-action: manipulation;
+  }
+
+  /* Os botões do topo do Agora (⌄ e "Letra") também têm alvo ≥44 px. */
+  .topo button {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-grid;
+    place-items: center;
+  }
+
+  /* Em ponteiro grosso, o hover de mouse não deixa fundo grudado após o toque;
+     o :active dá feedback imediato. */
+  @media (hover: none) {
+    .faixa:hover,
+    nav button:hover {
+      background: transparent;
+    }
+
+    .faixa:active,
+    nav button:active {
+      background: var(--hover);
+    }
+  }
+
+  /* Paisagem / telas baixas: a capa e os comandos encolhem para tudo caber
+     em 100dvh (seletores com mais especificidade para vencer a camada v2). */
+  @media (max-height: 520px) {
+    #agora-cartao #agora-capa {
+      width: clamp(104px, 26vh, 158px);
+      height: clamp(104px, 26vh, 158px);
+    }
+
+    #agora-cartao .comandos button {
+      min-width: 48px;
+      min-height: 48px;
+    }
+
+    #agora-cartao #agora-play {
+      width: 56px;
+      height: 56px;
+    }
+
+    #agora-cartao {
+      gap: 6px;
+    }
+  }
+
+  @media (max-height: 430px) {
+    #agora-cartao .volume {
+      display: none;
+    }
+  }
+}
+
+/* Modo leve: a camada v2 remove o backdrop-filter; aqui garantimos que os
+   painéis continuem com fundo sólido do tema (contraste) e transições curtas.
+   Escopo html[data-lite="1"] — não afeta o uso normal. */
+html[data-lite="1"] header,
+html[data-lite="1"] nav,
+html[data-lite="1"] main,
+html[data-lite="1"] footer,
+html[data-lite="1"] #fila {
+  background: var(--bg);
+}
+
+html[data-lite="1"] *,
+html[data-lite="1"] *::before,
+html[data-lite="1"] *::after {
+  transition-duration: 0.12s !important;
+}

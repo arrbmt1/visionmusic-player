@@ -1,0 +1,26 @@
+#sair-app{display:block;width:100%;margin-top:var(--s4);padding:var(--s1) var(--s2);text-align:left;border-radius:var(--radius);color:var(--fg-muted)}
+.faixa{padding-right:calc(var(--s4) * 2)}
+#capa{cursor:pointer}
+#tela-agora{position:fixed;inset:0;z-index:8;display:grid;place-items:center;overflow:hidden;background:var(--bg);border-radius:var(--radius-win);color:var(--cartao-fg);text-shadow:none}
+#agora-fundo{position:absolute;inset:calc(var(--blur) * -2);background:var(--wallpaper) center/cover;filter:blur(var(--blur))}
+#agora-cartao{position:relative;width:var(--agora);max-height:96%;overflow:auto;padding:var(--s3) var(--s4);display:grid;gap:var(--s2);background:var(--cartao);border-radius:var(--radius-win);box-shadow:var(--rim);backdrop-filter:blur(var(--blur))}
+#tela-agora button{color:inherit}
+.topo{display:flex;justify-content:space-between}
+#agora-capa,#letra{width:100%;height:var(--arte);border-radius:var(--radius-art)}
+#agora-capa{display:grid;place-content:center;font-size:var(--title);background:var(--hover) center/cover}
+#letra{display:none;overflow:auto;text-align:center}
+.com-letra #letra{display:block}
+.com-letra #agora-capa{display:none}
+#letra p{padding:var(--s1);font-size:var(--text);opacity:.45;cursor:pointer}
+#letra p.simples{opacity:1;cursor:text;user-select:text}
+#letra p.cantando{opacity:1;font-size:var(--title);font-weight:700}
+#letra-aviso{margin-top:var(--s4)}
+#agora-titulo{font-weight:700}
+#agora-artista{opacity:.75}
+#agora-titulo,#agora-artista{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tempos{display:flex;justify-content:space-between}
+#tela-agora .num{color:inherit;opacity:.65}
+#tela-agora input[type=range]{width:100%}
+#tela-agora input[type=range]::-webkit-slider-thumb{background:var(--cartao-fg)}
+.comandos{display:flex;justify-content:space-around;font-size:var(--title)}
+.volume{display:flex;align-items:center;gap:var(--s2)}

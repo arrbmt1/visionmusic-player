@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">VisionMusic</string>
+    <string name="title_activity_main">VisionMusic</string>
+    <string name="package_name">com.visionmusic.player</string>
+    <string name="custom_url_scheme">com.visionmusic.player</string>
+</resources>

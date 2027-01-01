@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: content: https:; media-src 'self' blob: content: https:; font-src 'self' data:; connect-src 'self' https://lrclib.net; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VisionMusic</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="playlists.css">
+  <link rel="stylesheet" href="agora.css">
+  <link rel="stylesheet" href="palco.css">
+  <link rel="stylesheet" href="modos.css">
+  <link rel="stylesheet" href="mobile.css">
+  <link rel="stylesheet" href="mobile-v2.css">
+</head>
+<body>
+  <button id="menu-mobile" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  <div id="gaveta-fundo" hidden></div>
+  <div id="janela">
+    <nav>
+      <header data-tauri-drag-region>
+        <button id="fechar" aria-label="Fechar"></button>
+        <button id="mini" aria-label="Minimizar"></button>
+        <button id="maxi" aria-label="Maximizar"></button>
+      </header>
+      <button id="abrir">Importar pasta…</button>
+      <h2>Biblioteca e playlists</h2>
+      <div id="listas"></div>
+      <button id="nova-playlist" type="button">＋ Nova playlist</button>
+      <button id="ver-palco">Palco da letra</button>
+      <button id="verstats">Estatísticas</button>
+      <h2>Aparência</h2>
+      <label>Tema
+        <select id="tema">
+          <option value="floresta">Floresta</option>
+          <option value="oceano">Oceano</option>
+          <option value="por-do-sol">Pôr do sol</option>
+          <option value="uva">Uva</option>
+          <option value="grafite">Grafite</option>
+        </select>
+      </label>
+      <label>Modo
+        <select id="modo">
+          <option value="escuro">Escuro</option>
+          <option value="claro">Claro</option>
+          <option value="auto">Automático</option>
+        </select>
+      </label>
+      <label>Destaque <input type="color" id="accent"></label>
+      <label>Linhas
+        <select id="densidade">
+          <option value="compacta">Compactas</option>
+          <option value="ampla">Amplas</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="vidro"> Transparência</label>
+      <label><input type="checkbox" id="efeitos-leves"> Efeitos leves</label>
+      <button id="sair-app" title="Sair do VisionMusic">✕ Sair</button>
+    </nav>
+
+    <main>
+      <div id="vazia">
+        <p id="aviso">Sua biblioteca está vazia.</p>
+        <button id="abrir2">Importar uma pasta de música</button>
+      </div>
+
+      <section id="conteudo" hidden>
+        <h1 id="titulo"></h1>
+        <div id="acoes-playlist" class="acoes-playlist" hidden>
+          <button id="tocar-playlist" type="button">▶ Tocar tudo</button>
+          <button id="renomear-playlist" type="button">Renomear</button>
+          <button id="excluir-playlist" type="button" class="perigo">Excluir</button>
+        </div>
+        <input id="busca" type="search" placeholder="Buscar título ou artista" aria-label="Buscar">
+        <div id="faixas"></div>
+      </section>
+
+      <section id="stats" hidden>
+        <h1>Estatísticas</h1>
+        <select id="periodo" aria-label="Período">
+          <option value="mes">Este mês</option>
+          <option value="tudo">Desde o início</option>
+        </select>
+        <p id="resumo"></p>
+        <div id="rankings"></div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="lado">
+        <div id="capa" role="button" tabindex="0" aria-label="Abrir tocando agora">♪</div>
+        <div id="agora">Nada tocando</div>
+      </div>
+      <div class="centro">
+        <div class="ctrl">
+          <button id="alea" aria-pressed="false">Aleatório</button>
+          <button id="ant" aria-label="Anterior">⏮</button>
+          <button id="play" aria-label="Tocar ou pausar">▶</button>
+          <button id="prox" aria-label="Próxima">⏭</button>
+          <button id="rep">Repetir: não</button>
+        </div>
+        <div class="tempo">
+          <span id="t" class="num">0:00</span>
+          <input id="scrub" type="range" max="1000" value="0" aria-label="Posição" disabled>
+          <span id="dur" class="num">0:00</span>
+        </div>
+      </div>
+      <div class="lado direita">
+        <input id="volume" type="range" max="1" step="0.01" value="0.8" aria-label="Volume">
+        <button id="letra-barra">Letra</button>
+        <button id="verfila">Fila</button>
+      </div>
+    </footer>
+  </div>
+
+  <aside id="fila" hidden>
+    <ol id="proximas"></ol>
+  </aside>
+
+  <div id="login" data-tauri-drag-region>
+    <form id="form-login">
+      <h1 id="login-titulo"></h1>
+      <input id="nome" placeholder="Seu nome" aria-label="Nome" autocomplete="off">
+      <input id="senha" type="password" placeholder="Senha" aria-label="Senha" required>
+      <button id="entrar"></button>
+      <p id="erro" role="alert"></p>
+      <button type="button" id="esqueci">Esqueci a senha</button>
+      <button type="button" id="sair">Fechar</button>
+    </form>
+  </div>
+
+  <div id="menu-playlist" class="menu-flutuante" hidden role="menu" aria-label="Adicionar à playlist">
+    <p class="menu-titulo">Adicionar à playlist</p>
+    <div id="menu-itens"></div>
+    <button id="menu-nova" type="button">＋ Nova playlist…</button>
+  </div>
+
+  <div id="dialogo" class="dialogo-fundo" hidden>
+    <form id="dialogo-cartao" class="dialogo-cartao">
+      <h3 id="dialogo-titulo"></h3>
+      <input id="dialogo-input" type="text" maxlength="80" autocomplete="off">
+      <p id="dialogo-msg" role="alert" hidden></p>
+      <div class="dialogo-botoes">
+        <button type="button" id="dialogo-cancelar">Cancelar</button>
+        <button type="submit" id="dialogo-ok">Confirmar</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <div id="tela-agora" hidden>
+    <div id="agora-fundo"></div>
+    <div id="agora-cartao">
+      <div class="topo"><button id="agora-fechar" aria-label="Voltar">⌄</button><button id="ver-letra">Letra</button></div>
+      <div id="agora-capa">♪</div>
+      <div id="letra"><p id="letra-aviso" class="simples"></p><button id="letra-online">Buscar na internet</button><div id="letra-linhas"></div></div>
+      <div><div id="agora-titulo"></div><div id="agora-artista"></div></div>
+      <input id="agora-scrub" type="range" max="1000" value="0" aria-label="Posição">
+      <div class="tempos"><span id="agora-t" class="num">0:00</span><span id="agora-resto" class="num">−0:00</span></div>
+      <div class="comandos"><button id="agora-ant" aria-label="Anterior">⏮</button><button id="agora-play" aria-label="Tocar ou pausar">▶</button><button id="agora-prox" aria-label="Próxima">⏭</button></div>
+      <div class="volume">🔈<input id="agora-volume" type="range" max="1" step="0.01" aria-label="Volume">🔊</div>
+    </div>
+  </div>
+  
+
+  <div id="palco" hidden>
+    <div id="palco-fundo"></div>
+    <div class="palco-topo"><strong id="palco-nome"></strong><button id="palco-fechar" aria-label="Fechar o palco">✕</button></div>
+    <div id="palco-disco"></div>
+    <div id="palco-roda"></div>
+    <div class="palco-barra">
+      <button id="palco-modo"></button><button id="palco-play">▶ / ⏸</button><button id="palco-trecho">Repetir verso</button>
+      <button id="palco-antes" title="Adiantar a letra">−</button><span id="palco-ajuste" class="num"></span><button id="palco-depois" title="Atrasar a letra">+</button>
+    </div>
+    <div id="palco-vazio" hidden><p id="palco-aviso"></p><button id="palco-buscar">Buscar na internet</button></div>
+  </div>
+
+  <script type="module" src="scripts/desempenho.js"></script>
+  <script type="module" src="scripts/main.js"></script>
+  <script type="module" src="scripts/agora.js"></script>
+  <script type="module" src="scripts/palco.js"></script>
+  <script type="module" src="scripts/modos.js"></script>
+  <script type="module" src="scripts/mobile.js"></script>
+  <script type="module" src="scripts/background-play.js"></script>
+</body>
+</html>

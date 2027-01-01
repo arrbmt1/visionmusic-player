@@ -1,0 +1,290 @@
+/* ===========================================================================
+   Playlists — estilos NOVOS.
+   Este arquivo não altera nenhuma regra de styles.css: só estiliza os
+   elementos novos (linha-faixa/acao-faixa, contagem, divisor, ações da
+   playlist, menu flutuante, diálogo e toast), sempre com os tokens do
+   theme.css.
+   =========================================================================== */
+
+/* A linha continua sendo o botão .faixa; o wrapper só serve de âncora
+   para o botão de ação absoluto. */
+.linha-faixa {
+  position: relative;
+}
+
+/* Botão ＋/✕ que aparece ao passar o mouse ou focar a linha.
+   Fica invisível e fora da captura de clique em repouso, para não
+   deslocar a grade nem interceptar cliques. */
+.acao-faixa {
+  position: absolute;
+  top: 50%;
+  right: var(--s2);
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-size: var(--small);
+  line-height: 1;
+  color: var(--fg-muted);
+  background: var(--bg);
+  border: var(--hair) solid var(--line);
+  border-radius: var(--radius);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.12s ease,
+    visibility 0.12s ease;
+  z-index: 1;
+}
+
+.linha-faixa:hover .acao-faixa,
+.linha-faixa:focus-within .acao-faixa,
+.acao-faixa:focus-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* A duração (último span) faz fade para dar lugar ao botão de ação. */
+.dur {
+  transition: opacity 0.12s ease;
+}
+
+.linha-faixa:hover .dur,
+.linha-faixa:focus-within .dur {
+  opacity: 0;
+}
+
+/* Mantém o hover da faixa mesmo quando o ponteiro está sobre o botão
+   de ação (que é irmão, não filho de .faixa). */
+.linha-faixa:hover .faixa {
+  background: var(--hover);
+}
+
+/* ---------------------------------------------------------------------------
+   Lateral: botões de playlist, contagem e divisor
+   --------------------------------------------------------------------------- */
+
+/* Botão de playlist vira flex para a contagem ir para a direita.
+   Só atinge os botões novos (data-tipo="playlist"). */
+#listas button[data-tipo="playlist"] {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+#listas .nome-playlist {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.contagem {
+  margin-left: auto;
+  flex: none;
+  color: var(--fg-muted);
+  font-size: var(--small);
+}
+
+.divisor-listas {
+  border-top: var(--hair) solid var(--line);
+  margin: var(--s2) 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Fileira de ações da playlist aberta (abaixo do título)
+   --------------------------------------------------------------------------- */
+
+.acoes-playlist {
+  display: flex;
+  gap: var(--s2);
+  margin-bottom: var(--s3);
+  flex-wrap: wrap;
+}
+
+.acoes-playlist button {
+  background: var(--hover);
+  border: var(--hair) solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--s1) var(--s3);
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+#tocar-playlist {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+#excluir-playlist.perigo:hover {
+  color: var(--close);
+  border-color: var(--close);
+}
+
+/* ---------------------------------------------------------------------------
+   Menu flutuante "Adicionar à playlist"
+   --------------------------------------------------------------------------- */
+
+.menu-flutuante {
+  position: fixed;
+  z-index: 30;
+  min-width: 210px;
+  max-height: 60vh;
+  overflow: auto;
+  padding: var(--s2);
+  background: var(--bg);
+  border: var(--hair) solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--rim);
+}
+
+.menu-titulo {
+  margin: 0;
+  padding: var(--s1) var(--s2);
+  font-size: var(--small);
+  color: var(--fg-muted);
+}
+
+#menu-itens button,
+#menu-nova {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: var(--s1) var(--s2);
+  border-radius: var(--radius);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#menu-itens button:hover,
+#menu-nova:hover {
+  background: var(--hover);
+}
+
+#menu-nova {
+  margin-top: var(--s1);
+  color: var(--accent);
+}
+
+/* ---------------------------------------------------------------------------
+   Diálogo modal (nome / confirmação)
+   --------------------------------------------------------------------------- */
+
+.dialogo-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-content: center;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.dialogo-cartao {
+  display: grid;
+  gap: var(--s3);
+  width: min(420px, 90vw);
+  padding: var(--s4);
+  /* Mesma linguagem das superfícies de styles.css: vidro com blur.
+     As cores translúcidas (glass-read e bg-glass) entram como camadas
+     de gradiente para poder empilhar; bg-glass é o fundo em alta
+     opacidade do próprio tema, garantindo contraste sem cor nova. */
+  background:
+    var(--glass),
+    linear-gradient(var(--glass-read), var(--glass-read)),
+    linear-gradient(var(--bg-glass), var(--bg-glass));
+  border: var(--hair) solid var(--line);
+  border-radius: var(--radius-win);
+  box-shadow: var(--rim);
+  backdrop-filter: blur(var(--blur)) saturate(1.6);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(1.6);
+}
+
+.dialogo-cartao h3 {
+  margin: 0;
+  line-height: 1.4;
+}
+
+#dialogo-input {
+  font: inherit;
+  padding: var(--s2) var(--s3);
+  border: var(--hair) solid var(--line);
+  border-radius: var(--radius);
+  background: var(--hover);
+  color: var(--fg);
+  user-select: text;
+}
+
+#dialogo-msg {
+  margin: 0;
+  font-size: var(--small);
+  color: var(--close);
+}
+
+.dialogo-botoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--s2);
+}
+
+.dialogo-botoes button {
+  padding: var(--s1) var(--s3);
+  border-radius: var(--radius);
+  border: var(--hair) solid var(--line);
+  background: var(--hover);
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+#dialogo-ok {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------------------
+   Toast
+   --------------------------------------------------------------------------- */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--bar) + 12px);
+  transform: translateX(-50%);
+  z-index: 50;
+  max-width: 80vw;
+  padding: var(--s2) var(--s4);
+  background: var(--bg);
+  border: var(--hair) solid var(--line);
+  border-radius: 999px;
+  box-shadow: var(--rim);
+  font-size: var(--small);
+  opacity: 0;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+  pointer-events: none;
+}
+
+.toast.mostrar {
+  opacity: 1;
+}
+
+/* Em telas touch / ponteiro grosso não existe hover: o botão de ação
+   fica sempre visível (e a duração cede espaço a ele). Não afeta mouse. */
+@media (hover: none), (pointer: coarse) {
+  .acao-faixa {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .linha-faixa .dur {
+    opacity: 0;
+  }
+}
