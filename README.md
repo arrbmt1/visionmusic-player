@@ -13,14 +13,13 @@
 [![Target SDK](https://img.shields.io/badge/target%20SDK-34-3DDC84?logo=android&logoColor=white)](https://developer.android.com/about/versions/14)
 [![Capacitor](https://img.shields.io/badge/Capacitor-6-117EFF?logo=capacitor&logoColor=white)](https://capacitorjs.com)
 [![Licença](https://img.shields.io/badge/Licen%C3%A7a-Apache--2.0-blue)](LICENSE)
-[![IzzyOnDroid](https://img.shields.io/badge/IzzyOnDroid-pedido%20em%20an%C3%A1lise-82B440)](https://codeberg.org/IzzyOnDroid/repodata/issues/1303)
 
 [🇧🇷 Português](README.md) &nbsp;·&nbsp; [🇺🇸 English](README.en.md)
 
 [**Baixar o APK**](https://github.com/arrbmt1/visionmusic-player/releases/latest) &nbsp;·&nbsp;
 [Release 1.2](https://github.com/arrbmt1/visionmusic-player/releases/tag/v1.2) &nbsp;·&nbsp;
 [Espelho no GitLab](https://gitlab.com/arrbmt1/visionmusic) &nbsp;·&nbsp;
-[Pedido no IzzyOnDroid](https://codeberg.org/IzzyOnDroid/repodata/issues/1303)
+[Instalar com Obtainium](#download)
 
 </div>
 
@@ -82,11 +81,16 @@ O aplicativo é construído com [Capacitor 6](https://capacitorjs.com) e uma int
 | Canal | Conteúdo | Link |
 |---|---|---|
 | **GitHub Releases** | APK assinado (release) e AAB | [Baixar na última release](https://github.com/arrbmt1/visionmusic-player/releases/latest) |
+| **Obtainium** | Atualizações automáticas do APK direto do GitHub | No app, adicione `https://github.com/arrbmt1/visionmusic-player` |
 | **GitLab (espelho)** | Código e release 1.2 | [gitlab.com/arrbmt1/visionmusic](https://gitlab.com/arrbmt1/visionmusic/-/releases) |
-| **IzzyOnDroid** | Repositório F-Droid-compatível (pedido em análise) | [Issue #1303](https://codeberg.org/IzzyOnDroid/repodata/issues/1303) |
-| **F-Droid oficial** | Publicação planejada | Veja a [análise de viabilidade](F-DROID-VIABILIDADE.md) |
 
 > O APK tem cerca de **3 MB**, é assinado com a chave de release do projeto e funciona no Android **5.1 (API 22) ou superior**. O arquivo `.aab` é destinado ao envio à Play Store.
+
+### IzzyOnDroid e F-Droid
+
+O pedido de inclusão no **IzzyOnDroid** ([issue #1303](https://codeberg.org/IzzyOnDroid/repodata/issues/1303)) foi **recusado e fechado** em janeiro de 2027. A equipe aplicou a [política de IA do IzzyOnDroid](https://izzyondroid.org/docs/general/AppInclusionPolicy/) e classificou o projeto como `llm/substantial` — uso substancial de ferramentas de IA generativa no código do aplicativo. O registro completo da decisão está em [docs/IZZY-ON-DROID-ISSUE.md](docs/IZZY-ON-DROID-ISSUE.md).
+
+Por isso, no momento o VisionMusic **não está disponível em repositórios F-Droid**; a forma recomendada de instalação é o APK do GitHub (com atualizações automáticas pelo [Obtainium](https://obtainium.imranr.dev/)). A [política de inclusão da F-Droid oficial](https://f-droid.org/en/docs/Inclusion_Policy/) não menciona IA explicitamente até esta data, mas uma eventual submissão futura será reavaliada à luz das regras vigentes e da autoria efetiva do código. A análise técnica de build permanece registrada em [F-DROID-VIABILIDADE.md](F-DROID-VIABILIDADE.md).
 
 ### Instalação no celular
 1. Baixe o **APK** pela release do GitHub.
@@ -191,7 +195,7 @@ VisionMusic-Celular/
 - [Guia do usuário para Android](LEIA-ME-ANDROID.md)
 - [Segurança e privacidade](SEGURANCA.md)
 - [Viabilidade F-Droid / IzzyOnDroid](F-DROID-VIABILIDADE.md)
-- [Texto do pedido IzzyOnDroid](docs/IZZY-ON-DROID-ISSUE.md)
+- [Registro do pedido IzzyOnDroid #1303 — recusado pela política de IA](docs/IZZY-ON-DROID-ISSUE.md)
 
 ## Contribuindo
 
