@@ -81,7 +81,7 @@ O aplicativo é construído com [Capacitor 6](https://capacitorjs.com) e uma int
 | Canal | Conteúdo | Link |
 |---|---|---|
 | **GitHub Releases** | APK assinado (release) e AAB | [Baixar na última release](https://github.com/arrbmt1/visionmusic-player/releases/latest) |
-| **Obtainium** | Atualizações automáticas do APK direto do GitHub | No app, adicione `https://github.com/arrbmt1/visionmusic-player` |
+| **Obtainium** | Atualizações automáticas do APK direto do GitHub | [Guia de instalação](INSTALACAO.md) — adicione `https://github.com/arrbmt1/visionmusic-player` |
 | **GitLab (espelho)** | Código e release 1.2 | [gitlab.com/arrbmt1/visionmusic](https://gitlab.com/arrbmt1/visionmusic/-/releases) |
 
 > O APK tem cerca de **3 MB**, é assinado com a chave de release do projeto e funciona no Android **5.1 (API 22) ou superior**. O arquivo `.aab` é destinado ao envio à Play Store.
@@ -98,6 +98,8 @@ Por isso, no momento o VisionMusic **não está disponível em repositórios F-D
 3. No primeiro uso, crie um acesso local (nome e senha) — essas informações ficam apenas no aparelho.
 4. Toque em **Importar pasta…** e conceda a permissão de **música/áudio**; a biblioteca é montada a partir do MediaStore.
 5. Para buscar uma letra, abra **Letra** ou o **Palco** e use **Buscar na internet** (opcional).
+
+> 🔄 **Quer receber atualizações automáticas?** Use o [Obtainium](https://obtainium.imranr.dev/) para acompanhar as releases do GitHub — veja o [guia completo de instalação e atualização](INSTALACAO.md).
 
 ## Permissões do Android
 
@@ -192,6 +194,7 @@ VisionMusic-Celular/
 
 ## Documentação adicional
 
+- [Guia de instalação e atualização (APK e Obtainium)](INSTALACAO.md)
 - [Guia do usuário para Android](LEIA-ME-ANDROID.md)
 - [Segurança e privacidade](SEGURANCA.md)
 - [Viabilidade F-Droid / IzzyOnDroid](F-DROID-VIABILIDADE.md)

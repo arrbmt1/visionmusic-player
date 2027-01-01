@@ -81,7 +81,7 @@ The app is built with [Capacitor 6](https://capacitorjs.com) and a vanilla HTML/
 | Channel | Contents | Link |
 |---|---|---|
 | **GitHub Releases** | Signed APK and AAB | [Latest release](https://github.com/arrbmt1/visionmusic-player/releases/latest) |
-| **Obtainium** | Automatic APK updates straight from GitHub | In the app, add `https://github.com/arrbmt1/visionmusic-player` |
+| **Obtainium** | Automatic APK updates straight from GitHub | [Install guide](docs/INSTALL.md) — add `https://github.com/arrbmt1/visionmusic-player` |
 | **GitLab (mirror)** | Source code and 1.2 release | [gitlab.com/arrbmt1/visionmusic](https://gitlab.com/arrbmt1/visionmusic/-/releases) |
 
 > The APK is about **3 MB**, signed with the project's release key, and runs on **Android 5.1 (API 22) or newer**. The `.aab` file is intended for Play Store uploads.
@@ -98,6 +98,8 @@ VisionMusic is therefore **not available from any F-Droid repository** at this t
 3. On first launch, create a local access (name and password) — these details stay on the device only.
 4. Tap **Import folder…** and grant the **music/audio** permission; the library is built from the MediaStore.
 5. To fetch lyrics, open **Lyrics** or the **Stage** and tap **Search online** (optional).
+
+> 🔄 **Want automatic updates?** Use [Obtainium](https://obtainium.imranr.dev/) to track GitHub releases — see the [full install & update guide](docs/INSTALL.md).
 
 ## Android permissions
 
@@ -192,6 +194,7 @@ VisionMusic-Celular/
 
 ## Documentation
 
+- [Install & update guide (APK/Obtainium)](docs/INSTALL.md)
 - [Android user guide](LEIA-ME-ANDROID.md) (Portuguese)
 - [Security & privacy](SEGURANCA.md) (Portuguese)
 - [F-Droid / IzzyOnDroid feasibility report](F-DROID-VIABILIDADE.md) (Portuguese)
