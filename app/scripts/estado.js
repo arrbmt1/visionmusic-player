@@ -23,6 +23,7 @@ export const estado = {
   indice: -1,       // índice atual em fila (era `i`)
   url: '',          // ObjectURL do áudio atual
   capaUrl: '',      // URL da capa atual (ObjectURL no desktop; https/blob no mobile)
+  capaUri: '',      // URI original (content://) da capa no Android, para a notificacao
   pedido: 0,        // guard de race de carregamento (era `pedido`)
   arrastando: false, // usuário arrastando o scrub?
   pasta: '',        // filtro de pasta atual (era `lista`); '' = Todas

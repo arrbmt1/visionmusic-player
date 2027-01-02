@@ -32,10 +32,17 @@ if (Playback && audio) {
       if (!forcar && agora - ultimoEnvio < 400) return;
       ultimoEnvio = agora;
       const f = faixaAtual();
+      const dur = audio && isFinite(audio.duration) ? audio.duration : 0;
+      const pos = audio && isFinite(audio.currentTime) ? audio.currentTime : 0;
       Playback.atualizar({
         titulo: (f && f.titulo) || 'VisionMusic',
         artista: (f && f.artista) || '',
         tocando: estaTocando(),
+        // URI content:// da capa (o nativo decodifica o bitmap).
+        capa: (estado && estado.capaUri) || (f && f.capaUri) || '',
+        // Tempos em milissegundos para a barra da MediaSession/notificacao.
+        posMs: Math.max(0, Math.round(pos * 1000)),
+        durMs: Math.max(0, Math.round(dur * 1000)),
       }).catch(() => {});
     } catch (e) {
       /* ponte indisponivel: segue sem notificacao */
@@ -84,6 +91,16 @@ if (Playback && audio) {
       clicar('prox');
     } else if (acao === 'ant') {
       clicar('ant');
+    } else if (acao === 'seek') {
+      // Barra de progresso da tela de bloqueio / MediaSession.
+      const ms = Number(dados && dados.posMs);
+      if (isFinite(ms) && ms >= 0 && audio) {
+        try {
+          const dur = isFinite(audio.duration) ? audio.duration * 1000 : 0;
+          audio.currentTime = dur ? Math.min(ms, dur) / 1000 : ms / 1000;
+          sincronizar(true);
+        } catch (e) { /* seek indisponivel */ }
+      }
     }
   });
 

@@ -63,6 +63,8 @@ function normalizarNativo(x) {
     caminho: arquivoUrl(x.caminho),
     uri: x.uri || '',
     capa: x.capa ? arquivoUrl(x.capa) : '',
+    // URI original do MediaStore (content://...), usada pela notificacao nativa.
+    capaUri: x.capa || '',
     // Campos que o desktop obtém via tags/análise e o mobile não tem.
     kbps: 0,
     bpm: '',

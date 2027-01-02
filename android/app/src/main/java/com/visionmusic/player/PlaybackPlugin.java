@@ -41,6 +41,17 @@ public class PlaybackPlugin extends Plugin {
         }
     }
 
+    /** Seek vindo da barra da MediaSession/tela de bloqueio (posicao em ms). */
+    static void enviarSeek(long posMs) {
+        PlaybackPlugin p = instancia;
+        if (p != null) {
+            JSObject dados = new JSObject();
+            dados.put("acao", "seek");
+            dados.put("posMs", posMs);
+            p.notifyListeners("acao", dados);
+        }
+    }
+
     private void pedirPermissaoNotificacao() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             boolean concedida = ContextCompat.checkSelfPermission(
@@ -61,6 +72,12 @@ public class PlaybackPlugin extends Plugin {
         if (titulo != null) i.putExtra(PlaybackService.EX_TITULO, titulo);
         if (artista != null) i.putExtra(PlaybackService.EX_ARTISTA, artista);
         if (tocando != null) i.putExtra(PlaybackService.EX_TOCANDO, tocando);
+        String capa = call.getString("capa");
+        if (capa != null && !capa.isEmpty()) i.putExtra(PlaybackService.EX_CAPA, capa);
+        Double posMs = call.getDouble("posMs", 0d);
+        if (posMs != null && posMs > 0) i.putExtra(PlaybackService.EX_POS_MS, posMs.longValue());
+        Double durMs = call.getDouble("durMs", 0d);
+        if (durMs != null && durMs > 0) i.putExtra(PlaybackService.EX_DUR_MS, durMs.longValue());
     }
 
     @PluginMethod

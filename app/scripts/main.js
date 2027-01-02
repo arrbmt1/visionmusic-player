@@ -64,6 +64,10 @@ async function tocar(n) {
       // A capa mobile já é URL (nunca um ObjectURL criado aqui), então
       // não passa por revokeObjectURL.
       estado.capaUrl = f.capa || '';
+      // URI content:// original para a capa da notificacao/MediaSession.
+      estado.capaUri = f.capaUri
+        || (typeof f.capa === 'string' && /^(content|file):\/\//.test(f.capa) ? f.capa : '')
+        || '';
       $('capa').style.backgroundImage = estado.capaUrl
         ? `url("${estado.capaUrl}")`
         : '';
@@ -80,6 +84,7 @@ async function tocar(n) {
   try {
     const capa = await api.capa(f.caminho);
     if (meu !== estado.pedido) return; // outra troca aconteceu
+    estado.capaUri = ''; // desktop/Tauri nao usa a notificacao Android
     URL.revokeObjectURL(estado.capaUrl);
     estado.capaUrl = capa.byteLength
       ? URL.createObjectURL(new Blob([capa]))
