@@ -13,7 +13,7 @@ Este guia cobre as duas formas recomendadas de instalar o VisionMusic:
 
 1. No celular, abra a página de releases:
    **<https://github.com/arrbmt1/visionmusic-player/releases/latest>**
-2. Em **Assets**, baixe o arquivo **`VisionMusic-1.2-release.apk`** (o nome muda com a versão; escolha sempre o arquivo `.apk`, **não** o `.aab`).
+2. Em **Assets**, baixe o arquivo **`VisionMusic-<versão>-release.apk`** (o nome muda com a versão; escolha sempre o arquivo `.apk`, **não** o `.aab`).
 3. Abra o APK baixado (pela notificação de download ou pelo app **Arquivos**).
 4. Se o Android bloquear, toque em **Configurações** e permita **instalar apps de fontes desconhecidas** para o navegador/gerenciador de arquivos; volte e confirme a instalação.
 5. Abra o **VisionMusic**.
@@ -42,7 +42,7 @@ O [Obtainium](https://obtainium.imranr.dev/) é um gerenciador de apps de códig
    https://github.com/arrbmt1/visionmusic-player
    ```
 3. Toque em **Add** / **Adicionar**.
-4. Se o Obtainium pedir para escolher o arquivo (**APK picker**), selecione **`VisionMusic-1.2-release.apk`** — nunca o `.aab` (o `.aab` não instala diretamente).
+4. Se o Obtainium pedir para escolher o arquivo (**APK picker**), selecione **`VisionMusic-<versão>-release.apk`** — nunca o `.aab` (o `.aab` não instala diretamente).
 5. Toque em **Install** / **Instalar** e conceda ao Obtainium a permissão de instalar apps desconhecidos, se pedir.
 
 ### 2.3 Recebendo atualizações

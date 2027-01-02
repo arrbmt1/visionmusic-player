@@ -10,7 +10,7 @@ Two supported installation paths:
 ## 1. Direct APK
 
 1. On the phone, open **<https://github.com/arrbmt1/visionmusic-player/releases/latest>**.
-2. Under **Assets**, download **`VisionMusic-1.2-release.apk`** (the name changes with the version; always pick the `.apk`, **not** the `.aab`).
+2. Under **Assets**, download **`VisionMusic-<version>-release.apk`** (the name changes with the version; always pick the `.apk`, **not** the `.aab`).
 3. Open the downloaded file and allow installs from unknown sources for your browser/file manager if prompted.
 4. Launch **VisionMusic**.
 
@@ -36,7 +36,7 @@ To update later, download the newest APK and install it over the current app. Da
    https://github.com/arrbmt1/visionmusic-player
    ```
 3. Tap **Add**.
-4. If the APK picker appears, choose **`VisionMusic-1.2-release.apk`** — never the `.aab`.
+4. If the APK picker appears, choose **`VisionMusic-<version>-release.apk`** — never the `.aab`.
 5. Tap **Install** and grant Obtainium permission to install apps if asked.
 
 ### Updates

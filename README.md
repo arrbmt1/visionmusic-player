@@ -17,7 +17,7 @@
 [🇧🇷 Português](README.md) &nbsp;·&nbsp; [🇺🇸 English](README.en.md)
 
 [**Baixar o APK**](https://github.com/arrbmt1/visionmusic-player/releases/latest) &nbsp;·&nbsp;
-[Release 1.2](https://github.com/arrbmt1/visionmusic-player/releases/tag/v1.2) &nbsp;·&nbsp;
+[Release 1.3](https://github.com/arrbmt1/visionmusic-player/releases/tag/v1.3) &nbsp;·&nbsp;
 [Espelho no GitLab](https://gitlab.com/arrbmt1/visionmusic) &nbsp;·&nbsp;
 [Instalar com Obtainium](#download)
 
